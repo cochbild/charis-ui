@@ -5,7 +5,7 @@ production desktop apps. It should offer windowing and panel features that other
 frameworks don't provide.
 
 "Production grade" here means five concrete things:
-1. It runs correctly on Windows, macOS and Linux (X11 and Wayland), on real GPUs and without one.
+1. It runs correctly on Windows and Linux (X11 and Wayland), on real GPUs and without one.
 2. It is accessible (screen readers, keyboard navigation) and handles international text input
    (IME).
 3. It stays fast with large UIs (thousands of rows, 4K displays, 120Hz or more).
@@ -27,7 +27,7 @@ frameworks don't provide.
 
 **Missing for production:**
 - The automated suite passes on Windows 11; its manual checks are in progress. macOS hasn't
-  been tested on real hardware yet (checklists in `docs/qa/`).
+  been tested on real hardware (checklists in `docs/qa/`); it is future work with no timeline.
 - Accessibility has not been tried with a real screen reader yet.
 - IME composition has only been tested by simulating the events (no real IME on Linux CI).
 - No CI yet, so the book isn't published as a site. The API docs are on docs.rs.
@@ -39,6 +39,8 @@ frameworks don't provide.
   UI projects with the same name.
 - **License:** MIT OR Apache-2.0.
 - **Platform priority:** Windows is hardened first.
+- **macOS is future work with no timeline** (December 2026). The existing macOS code stays in the
+  tree, but it has not been tested on real hardware. 1.0 needs only Windows and Linux.
 - **CI comes after platform QA.** Until then, the full test suite (including golden screenshots
   and GPU parity) runs locally with `cargo test`.
 
@@ -51,7 +53,7 @@ Each milestone ends with a tagged release, and each has exit criteria that can b
 - [x] Final crate name: **Charis**, crate `charis-ui`, published on crates.io with 0.1.0.
 - [x] `LICENSE-MIT` and `LICENSE-APACHE`, `CONTRIBUTING.md`, `CHANGELOG.md` and `CODE_OF_CONDUCT.md`.
 - [ ] CI with GitHub Actions (**deferred to the end**):
-  - fmt, clippy (`-D warnings`), and tests on Linux, Windows and macOS;
+  - fmt, clippy (`-D warnings`), and tests on Linux and Windows;
   - a feature matrix: `--no-default-features`, `gpu`, `serde`;
   - a minimum supported Rust version (MSRV) job;
   - `cargo doc` with `-D warnings`.
@@ -60,7 +62,7 @@ Each milestone ends with a tagged release, and each has exit criteria that can b
 - [x] No panics in library code on user input: remove or justify every `unwrap`/`expect`, and
       handle GPU errors (device lost, surface lost) by recovering or falling back to the CPU.
 
-**Exit:** green CI on 3 operating systems × the feature matrix, and a published 0.2 under the
+**Exit:** green CI on Windows and Linux × the feature matrix, and a published 0.2 under the
 final name.
 
 ### M1: Platform correctness
@@ -85,8 +87,8 @@ final name.
 - [x] A system font per platform (Segoe UI Variable, SF Pro, the desktop's font on Linux) as an
       option (`WindowOptions::system_font`).
 
-**Exit:** a manual QA checklist signed off on Windows 11, macOS 15 and Ubuntu (GNOME Wayland plus
-X11). Screenshots go in the docs.
+**Exit:** a manual QA checklist signed off on Windows 11 and Ubuntu (GNOME Wayland plus X11).
+Screenshots go in the docs.
 
 ### M1.5: App plumbing (parity with iced)
 
@@ -126,8 +128,8 @@ Real apps need these before they need more widgets. iced has them; see `docs/FRO
       a rebindable `Keymap` (serde), menus built from commands, a command palette, a Keyboard
       Shortcuts editor with a recorder and conflict warnings, `on_key_capture`.
 
-**Exit:** type Chinese, Japanese and Korean through the system IME in the editor on all 3 operating
-systems; a 100k-line file scrolls at 120fps.
+**Exit:** type Chinese, Japanese and Korean through the system IME in the editor on Windows and
+Linux; a 100k-line file scrolls at 120fps.
 
 ### M3: Accessibility
 
@@ -143,7 +145,7 @@ systems; a 100k-line file scrolls at 120fps.
   fades stay); OS preferences detected on Windows, macOS and GNOME (`system_prefs()`).
 - [x] Headless tests assert on the accessibility tree (`tests/accessibility.rs`).
 
-**Exit:** the showcase is usable with NVDA (Windows), VoiceOver (macOS) and Orca (Linux).
+**Exit:** the showcase is usable with NVDA (Windows) and Orca (Linux).
 
 ### M4: Scale and performance
 

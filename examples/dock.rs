@@ -263,7 +263,7 @@ impl App for DockDemo {
                 if let Some(TreeEvent::Activated(path)) = self.project.update(m, &*self.files, cx) {
                     let name: &'static str =
                         Box::leak(path.rsplit('/').next().unwrap_or("file").to_string().into_boxed_str());
-                    self.dock.open(Panel::Editor(name));
+                    self.open(Panel::Editor(name));
                 }
             }
             Msg::Dock(m) => self.dock.update(m),
@@ -273,7 +273,7 @@ impl App for DockDemo {
                 self.tools = tools();
             }
             Msg::DockAllBack => self.dock.dock_all_back(),
-            Msg::Open(p) => self.dock.open(p),
+            Msg::Open(p) => self.open(p),
             Msg::Tool(m) => self.tools.update(m),
             Msg::Layout(m) => {
                 let now = Workspace { dock: self.dock.clone(), tools: self.tools.clone() };
@@ -560,6 +560,16 @@ fn initial() -> DockSpace<Panel> {
 }
 
 impl DockDemo {
+    /// Open a panel. An editor joins the group that already holds editors.
+    fn open(&mut self, p: Panel) {
+        let is_editor = |p: &Panel| matches!(p, Panel::Editor(_));
+        let editors = self.dock.main.groups().into_iter().find(|g| g.tabs.iter().any(is_editor)).map(|g| g.id);
+        match editors {
+            Some(g) if is_editor(&p) => self.dock.main.insert_tab(p, g, DropZone::Center),
+            _ => self.dock.open(p),
+        }
+    }
+
     /// A tool window's content (the Project tree needs the app's state).
     fn tool_view(&self, t: &Tool) -> Element<Msg> {
         match t {
@@ -808,8 +818,9 @@ fn main() {
         opts = opts.system_font(true);
     }
     // Windows: the app menu as a native Win32 menu bar instead of the in-window one.
+    // It needs a normal window frame.
     if args.iter().any(|a| a == "--native-menu") {
-        opts = opts.native_menu(true);
+        opts = opts.native_menu(true).frameless(!cfg!(windows));
     }
     if let Some(i) = args.iter().position(|a| a == "--stylesheet") {
         opts = opts.stylesheet(args.get(i + 1).cloned().unwrap_or_else(|| "examples/dock.css".into()));

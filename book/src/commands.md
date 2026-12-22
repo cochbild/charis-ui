@@ -48,6 +48,7 @@ impl App for Editor {
   running the menu's Copy.
 - On macOS the menus become the global menu bar with the standard app menu, and `menubar()`
   renders nothing. On Windows, `WindowOptions::native_menu(true)` opts into a native bar.
+  Windows ignores the option when the main window is frameless, and `menubar()` stays visible.
 - `context_menu` and `.on_context_menu(…)` give any element a right-click menu.
 
 ## Commands

@@ -6,6 +6,11 @@ All notable changes to Charis are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
+This release raises the minimum Rust version and can change some layouts. To upgrade, set
+`charis-ui = "0.2"` in your `Cargo.toml`. The Charis API does not change.
+
 ### Security
 
 - The `markdown` feature now requires pulldown-cmark 0.13.6 or newer, so every app that uses it
@@ -28,6 +33,8 @@ All notable changes to Charis are listed here. The format follows
 ### Fixed
 
 - On Windows, a frameless window ignores `native_menu(true)`, so `menubar()` stays visible.
+- The `dock` example shows the native menu bar on Windows, opens new files with the other editors,
+  and starts with the Project tree open.
 
 ## [0.1.1] - 2026-12-22
 

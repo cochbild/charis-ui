@@ -90,7 +90,7 @@ Add it from [crates.io](https://crates.io/crates/charis-ui):
 
 ```toml
 [dependencies]
-charis-ui = "0.1"
+charis-ui = "0.2"
 ```
 
 A complete app is a struct, a message type, and two methods:

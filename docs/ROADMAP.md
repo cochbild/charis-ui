@@ -12,7 +12,7 @@ frameworks don't provide.
 4. It has a stable, documented API with semver guarantees.
 5. Every release is verified automatically on every platform.
 
-## Where we are (v0.1, September 2026)
+## Where we are (v0.2, December 2026)
 
 **Done:** everything below that is checked. In short:
 - the element tree, CSS-like styling, flexbox and grid, OKLCH themes, style classes and
@@ -26,8 +26,9 @@ frameworks don't provide.
   examples, the templates), frame budget benchmarks, the book and full API docs.
 
 **Missing for production:**
-- The automated suite passes on Windows 11; its manual checks are in progress. macOS hasn't
-  been tested on real hardware (checklists in `docs/qa/`); it is future work with no timeline.
+- The automated suite passes on Windows 11 and Ubuntu 24.04 (WSL). The manual checks are in
+  progress on Windows and not started on Linux. macOS hasn't been tested on real hardware
+  (checklists in `docs/qa/`); it is future work with no timeline.
 - Accessibility has not been tried with a real screen reader yet.
 - IME composition has only been tested by simulating the events (no real IME on Linux CI).
 - No CI yet, so the book isn't published as a site. The API docs are on docs.rs.

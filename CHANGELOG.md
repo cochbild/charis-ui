@@ -6,6 +6,10 @@ All notable changes to Charis are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- On Windows, a frameless window ignores `native_menu(true)`, so `menubar()` stays visible.
+
 ## [0.1.1] - 2026-12-22
 
 A maintenance release. The API does not change.

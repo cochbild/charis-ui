@@ -6,6 +6,19 @@ All notable changes to Charis are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-22
+
+A maintenance release. The API does not change, and apps that use Charis do not need it.
+
+### Changed
+
+- `Cargo.lock` no longer has withdrawn versions of async-executor, clipboard-win, owned_ttf_parser
+  and pin-project-lite. Run `cargo update` in your app to replace them there. On Linux, do not
+  update owned_ttf_parser alone: version 0.25.2 and newer need ab_glyph 0.2.33.
+- `deny.toml` configures `cargo deny check advisories`, which must pass before each release.
+- The README, which is also the crates.io page, now lists the Cargo features, the state of each
+  platform and the steps to upgrade from 0.1. It links to the API reference on docs.rs.
+
 ## [0.2.0] - 2026-12-22
 
 This release raises the minimum Rust version and can change some layouts. To upgrade, set

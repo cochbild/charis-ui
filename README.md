@@ -140,12 +140,46 @@ cargo install cargo-generate   # 0.23 or newer; on Rust older than 1.96, add --v
 cargo generate --git https://github.com/cochbild/charis-ui templates/ide-shell --name my-app
 ```
 
+### Cargo features
+
+All features are on by default except `serde` and `tokio`.
+
+| Feature | What it adds |
+|---|---|
+| `window` | Real windows. Without it, only the headless runtime is available. |
+| `gpu` | The GPU renderer (wgpu). Without it, windows use the CPU renderer. |
+| `bundled-fonts` | The Inter font, so text looks the same on every machine. |
+| `clipboard` | The system clipboard. |
+| `dialogs` | Native file dialogs. |
+| `native-menu` | Native menu bars on macOS and, as an option, on Windows. |
+| `accessibility` | Screen reader support through AccessKit. |
+| `markdown` | The `markdown()` element. |
+| `svg`, `jpeg` | SVG images and JPEG decoding. PNG is always available. |
+| `serde` | Save and load dock layouts, tool windows, workspaces and keymaps. |
+| `tokio` | Run `cx.spawn` futures on tokio. |
+
+### Upgrade from 0.1
+
+1. Set `charis-ui = "0.2"` in your `Cargo.toml`. The Charis API did not change.
+2. Update Rust to 1.92 or newer.
+3. Run `cargo update` to get the newest versions of the indirect dependencies.
+4. Look at your layouts. Some boxes with percentage heights, or absolute boxes with no width, can
+   change size. The [changelog](CHANGELOG.md) lists each case.
+
+## Platforms
+
+| Platform | State |
+|---|---|
+| Windows 11 | The automated tests pass. Manual tests are in progress. |
+| Linux (X11 and Wayland) | The automated tests pass on Ubuntu 24.04 in WSL. Manual tests have not started. |
+| macOS | The code compiles, but it has not been tested on real hardware. There is no timeline. |
+
 ## Documentation
 
 - **[The Charis Book](book/src/introduction.md)** is the guide: the app model, layout, styling,
   theming, widgets, docking, menus, windows, accessibility, testing and performance. To read it
   as a website, run `mdbook serve book`.
-- **The API reference:** run `cargo doc --open`. Every public item is documented.
+- **[The API reference](https://docs.rs/charis-ui)** is on docs.rs. Every public item is documented.
 - **More:** [architecture](docs/ARCHITECTURE.md), [performance](docs/PERFORMANCE.md),
   [coming from iced](docs/FROM_ICED.md), the [roadmap](docs/ROADMAP.md), the
   [versioning policy](docs/SEMVER.md) and the [changelog](CHANGELOG.md).
@@ -153,11 +187,9 @@ cargo generate --git https://github.com/cochbild/charis-ui templates/ide-shell -
 ## Status
 
 Charis is a working 0.x framework heading for 1.0, and the API may still change between minor
-releases; the [changelog](CHANGELOG.md) lists every change. The automated test suite passes on
-Windows 11 and Linux. Manual testing on real hardware (screen readers, input methods) is
-in progress, with checklists in [docs/qa](docs/qa/). macOS has not been tested on real hardware;
-that is future work with no timeline. The [roadmap](docs/ROADMAP.md) has the plan
-to 1.0.
+releases; the [changelog](CHANGELOG.md) lists every change. Screen readers and input methods have
+automated tests, but nobody has tested them with the real tools yet. The checklists are in
+[docs/qa](docs/qa/), and the [roadmap](docs/ROADMAP.md) has the plan to 1.0.
 
 ## Contributing
 

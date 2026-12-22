@@ -50,7 +50,9 @@ pub struct WindowOptions {
     /// Show the app menu ([`App::menu`]) as a native menu bar: the global
     /// menu bar on macOS (the default there), a Win32 menu bar on Windows
     /// (off by default; apps usually draw [`menubar`](crate::widgets::menubar)
-    /// in their title bar). Ignored on Linux.
+    /// in their title bar). Ignored on Linux, and on Windows when the window
+    /// is [`frameless`](Self::frameless): it has no room for a Win32 menu bar,
+    /// so [`menubar`](crate::widgets::menubar) stays visible instead.
     pub native_menu: bool,
     /// A system backdrop material behind the window (Windows 11). See
     /// [`Backdrop`].
@@ -303,7 +305,8 @@ pub fn run<A: App>(app: A, mut opts: WindowOptions) -> Result<(), Box<dyn std::e
     let event_loop = EventLoop::<UserEvent>::with_user_event().build()?;
     let proxy = event_loop.create_proxy();
     let fonts = std::mem::take(&mut opts.fonts);
-    let native_menu = opts.native_menu && cfg!(all(feature = "native-menu", any(target_os = "macos", windows)));
+    let native_menu = cfg!(all(feature = "native-menu", any(target_os = "macos", windows)))
+        && use_native_menu(opts.native_menu, opts.frameless, cfg!(windows));
     let mut shell = Shell {
         app: Rc::new(RefCell::new(app)),
         wins: Vec::new(),
@@ -327,6 +330,12 @@ pub fn run<A: App>(app: A, mut opts: WindowOptions) -> Result<(), Box<dyn std::e
         Some(e) => Err(e.into()),
         None => Ok(()),
     }
+}
+
+/// Whether to show the native menu bar. A frameless window on Windows has no
+/// non-client area to hold one.
+fn use_native_menu(native_menu: bool, frameless: bool, windows: bool) -> bool {
+    native_menu && !(windows && frameless)
 }
 
 fn map_cursor(c: Cursor) -> CursorIcon {
@@ -1307,5 +1316,20 @@ impl<A: App> ApplicationHandler<UserEvent> for Shell<A> {
             Some(t) => ControlFlow::WaitUntil(t),
             None => ControlFlow::Wait,
         });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn native_menu_is_off_in_frameless_windows_on_windows() {
+        assert!(!use_native_menu(true, true, true), "Windows, frameless");
+        assert!(use_native_menu(true, false, true), "Windows, framed");
+        assert!(use_native_menu(true, true, false), "macOS, frameless");
+        for (frameless, windows) in [(false, false), (false, true), (true, false), (true, true)] {
+            assert!(!use_native_menu(false, frameless, windows), "option off");
+        }
     }
 }

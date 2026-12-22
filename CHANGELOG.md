@@ -19,6 +19,10 @@ All notable changes to Charis are listed here. The format follows
   working after an app created about 64,500 menus and items, and the app could crash on Windows
   versions before Windows 10 1809.
 
+### Fixed
+
+- On Windows, a frameless window ignores `native_menu(true)`, so `menubar()` stays visible.
+
 ## [0.1.1] - 2026-12-22
 
 A maintenance release. The API does not change.

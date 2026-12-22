@@ -92,3 +92,70 @@ fn window_resize_relayouts() {
     h.advance(0.016);
     assert_eq!(h.rt.rect_of("__root").map(|r| r.w), Some(300.0));
 }
+
+/// A box whose children come and go, optionally inside a hidden parent.
+#[derive(Default)]
+struct Badges {
+    absolute: bool,
+    label: bool,
+    hide: bool,
+}
+
+impl App for Badges {
+    type Msg = Msg;
+    fn update(&mut self, _: Msg, _: &mut Cx<Msg>) {}
+    fn view(&self) -> Element<Msg> {
+        let mut holder = div().id("holder").w(100.0).h(50.0);
+        if self.label {
+            holder = holder.child(div().w(10.0).h(10.0));
+        }
+        if self.absolute {
+            holder = holder.child(div().id("badge").absolute().top(4.0).right(6.0).w(20.0).h(10.0));
+        }
+        col().child(div().hidden(self.hide).child(holder))
+    }
+}
+
+#[test]
+fn removed_absolute_children_leave_the_layout() {
+    // Both an empty box and a box in a hidden parent must forget the child.
+    for (label, hide) in [(false, false), (true, true)] {
+        let mut h = Headless::new(Badges { absolute: true, label, hide: false }, 600.0, 400.0, 1.0);
+        h.settle();
+        assert_eq!(h.rt.rect_of("badge"), Some(Rect::new(74.0, 4.0, 20.0, 10.0)));
+        h.rt.app.absolute = false;
+        h.rt.app.hide = hide;
+        h.rt.invalidate();
+        h.advance(0.016);
+        assert_eq!(h.rt.rect_of("badge"), None);
+        h.rt.app.absolute = true;
+        h.rt.app.hide = false;
+        h.rt.invalidate();
+        h.advance(0.016);
+        assert_eq!(h.rt.rect_of("badge"), Some(Rect::new(74.0, 4.0, 20.0, 10.0)));
+    }
+}
+
+struct HalfPixels;
+
+impl App for HalfPixels {
+    type Msg = Msg;
+    fn update(&mut self, _: Msg, _: &mut Cx<Msg>) {}
+    fn view(&self) -> Element<Msg> {
+        let button = |id, icon| div().id(id).center().square(20.0).child(div().id(icon).square(13.0));
+        row()
+            .items(Align::Start)
+            .child(button("b1", "i1"))
+            .child(div().w(10.5).h(1.0).shrink(0.0))
+            .child(button("b2", "i2"))
+    }
+}
+
+#[test]
+fn centered_children_do_not_depend_on_the_parent_position() {
+    let mut h = Headless::new(HalfPixels, 600.0, 400.0, 1.0);
+    h.settle();
+    let offset = |b, i| h.rt.rect_of(i).unwrap().x - h.rt.rect_of(b).unwrap().x;
+    assert_eq!(offset("b1", "i1"), 4.0);
+    assert_eq!(offset("b2", "i2"), 4.0);
+}

@@ -2422,8 +2422,14 @@ impl<A: App> Runtime<A> {
             }
             let sig = content_signature(n, scale);
             let kids: Vec<tf::NodeId> = n.children.iter().map(|&c| frame.nodes[c].tnode).collect();
+            // taffy keeps a node's absolute children in a second list, and does
+            // not clear it when the node becomes empty or hidden. A removed
+            // child in that list makes taffy panic, so replace the node.
+            let stale = |l: &LayoutNode| {
+                l.kids != kids && tree.hoisted_children(l.t).is_ok_and(|h| h.iter().any(|c| !kids.contains(c)))
+            };
             let t = match self.lnodes.get_mut(&n.id) {
-                Some(l) if l.generation != generation => {
+                Some(l) if l.generation != generation && !stale(l) => {
                     if l.style != ts {
                         let _ = tree.set_style(l.t, ts.clone());
                         l.style = ts;
@@ -2448,7 +2454,7 @@ impl<A: App> Runtime<A> {
                     };
                     let _ = tree.set_children(t, &kids);
                     if let Some(old) = self.lnodes.insert(n.id, LayoutNode { t, style: ts, sig, kids, generation }) {
-                        // Same id twice in one frame: the older node is orphaned.
+                        // The old node is stale, or the same id is twice in one frame.
                         let _ = tree.remove(old.t);
                     }
                     t
@@ -2534,7 +2540,8 @@ impl<A: App> Runtime<A> {
         let now = self.now;
         let reduced = crate::anim::reduced_motion();
         for i in 0..frame.nodes.len() {
-            let l = tree.layout(frame.nodes[i].tnode).copied().unwrap_or_default();
+            let mut l = tree.layout(frame.nodes[i].tnode).copied().unwrap_or_default();
+            l.location = layout_location(tree, frame.nodes[i].tnode);
             let (origin, clip, portal) = match frame.nodes[i].parent {
                 None => (Point::ZERO, None, false),
                 Some(p) => {
@@ -2589,9 +2596,10 @@ impl<A: App> Runtime<A> {
                 let mut cw: f32 = 0.0;
                 let mut ch: f32 = 0.0;
                 if let Ok(kids) = tree.children(n.tnode) {
-                    for kl in kids.iter().filter_map(|&k| tree.layout(k).ok()) {
-                        cw = cw.max(kl.location.x + kl.size.width + kl.margin.right);
-                        ch = ch.max(kl.location.y + kl.size.height + kl.margin.bottom);
+                    for (k, kl) in kids.iter().filter_map(|&k| Some((k, tree.layout(k).ok()?))) {
+                        let at = layout_location(tree, k);
+                        cw = cw.max(at.x + kl.size.width + kl.margin.right);
+                        ch = ch.max(at.y + kl.size.height + kl.margin.bottom);
                     }
                 }
                 cw += l.padding.right + l.border.right;
@@ -4681,6 +4689,12 @@ fn measure_node<M>(
     }
 }
 
+/// A box's position in its parent, rounded by itself. `Layout::location` depends
+/// on the rounded position of the parent, so equal boxes can differ by a pixel.
+fn layout_location(tree: &tf::TaffyTree<u64>, t: tf::NodeId) -> tf::Point<f32> {
+    tree.unrounded_layout(t).location.map(|v| (v + 0.5).floor())
+}
+
 fn lp(v: f32) -> tf::LengthPercentage {
     tf::LengthPercentage::length(v)
 }
@@ -4747,10 +4761,10 @@ fn to_taffy(s: &Style) -> tf::Style {
             Direction::ColumnReverse => tf::FlexDirection::ColumnReverse,
         },
         flex_wrap: if s.wrap { tf::FlexWrap::Wrap } else { tf::FlexWrap::NoWrap },
-        justify_content: s.justify.map(to_justify),
-        align_items: s.align_items.map(to_align),
+        justify_content: s.justify.map_or(tf::JustifyContent::NORMAL, to_justify),
+        align_items: s.align_items.map_or(tf::AlignItems::NORMAL, to_align),
         align_self: s.align_self.map(to_align),
-        align_content: s.align_content.map(to_justify),
+        align_content: s.align_content.map_or(tf::AlignContent::NORMAL, to_justify),
         gap: tf::Size { width: lp(s.gap.0), height: lp(s.gap.1) },
         flex_grow: s.grow,
         flex_shrink: s.shrink,

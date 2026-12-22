@@ -18,6 +18,12 @@ All notable changes to Charis are listed here. The format follows
 - The `native-menu` feature uses muda 0.22. It fixes native menus on Windows: items stopped
   working after an app created about 64,500 menus and items, and the app could crash on Windows
   versions before Windows 10 1809.
+- Layout uses taffy 0.16, which follows the CSS rules more closely. Most layouts do not change, but
+  check boxes that use these features:
+  - An absolute box with automatic width now gets only the space that its insets leave.
+  - `self_align` now applies to an absolute box with insets on both sides.
+  - A percentage height or basis no longer resolves against a size that comes from the content.
+  - Maximum sizes, negative margins and automatic margins count differently in content sizes.
 
 ### Fixed
 

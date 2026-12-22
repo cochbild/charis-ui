@@ -107,7 +107,7 @@ fn tool_content(t: &Tool) -> Element<Msg> {
             .mono()
             .font_size(12.0)
             .gap(2.0)
-            .child(text("   Compiling charis-ui v0.1.0").color(c.success))
+            .child(text("   Compiling charis-ui v0.2.0").color(c.success))
             .child(text("    Finished `release` profile in 12.4s").color(c.text_muted)),
         Tool::Todo => col().p(12.0).gap(6.0).children(
             ["Keyboard resizing of splitters", "Workspaces", "Compass drop targets"]
@@ -206,7 +206,7 @@ impl DockDemo {
             files: std::rc::Rc::new(Repo),
             project: {
                 let mut t = TreeState::new("project-tree");
-                t.expand("charis".into());
+                t.expand("charis-ui".into());
                 t.expand("charis-ui/src".into());
                 t
             },

@@ -4,7 +4,7 @@
 
 ```toml
 [dependencies]
-charis-ui = "0.1"
+charis-ui = "0.2"
 ```
 
 On Linux, winit needs the usual X11 and Wayland libraries at build time:

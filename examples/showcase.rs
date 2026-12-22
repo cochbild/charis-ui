@@ -625,9 +625,9 @@ impl Nebula {
         let lines: Vec<(&str, Color)> = match self.panel_tab {
             0 => vec![
                 ("$ cargo build --release", c.text),
-                ("   Compiling taffy v0.14.0", c.success),
+                ("   Compiling taffy v0.16.1", c.success),
                 ("   Compiling cosmic-text v0.19.0", c.success),
-                ("   Compiling charis-ui v0.1.0 (/home/dev/charis-ui)", c.success),
+                ("   Compiling charis-ui v0.2.0 (/home/dev/charis-ui)", c.success),
                 ("    Finished `release` profile [optimized] target(s) in 24.31s", c.success),
                 ("$ cargo run --example showcase", c.text),
                 ("     Running `target/release/examples/showcase`", c.text_muted),

@@ -59,6 +59,9 @@ A length is a number of pixels, or a percentage with `pct(50.0)`:
 let sidebar: Element<()> = col().w(pct(25.0)).min_w(180.0).max_w(420.0).h_full();
 ```
 
+A percentage height needs a parent whose height does not come from its content. Give the parent a
+height, or let it grow or stretch.
+
 Padding is `p`, `px`, `py`, `pt`, `pr`, `pb`, `pl`; margin is `m`, `mx`, `my`, `mt`, `mr`, `mb`,
 `ml`. `ml_auto()` and `mt_auto()` push an element to the far end, as `margin-left: auto` does.
 
@@ -107,6 +110,9 @@ let log: Element<()> = virtual_list(100_000, |i| text(format!("line {i}")).h(20.
 `inset0()`) inside its nearest positioned ancestor. `fixed()` places it relative to the window,
 above everything else, and escapes any clipping; menus and tooltips use it. `z_index(n)` orders
 overlapping elements.
+
+An absolute element with no width gets at most the space that its insets leave in the parent. Set a
+width, a minimum width or `nowrap()` when its text must not wrap.
 
 ## Splits
 

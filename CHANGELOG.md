@@ -6,6 +6,19 @@ All notable changes to Charis are listed here. The format follows
 
 ## [Unreleased]
 
+### Security
+
+- The `markdown` feature now requires pulldown-cmark 0.13.6 or newer, so every app that uses it
+  gets the fixes for RUSTSEC-2026-0414 and 0433. Charis does not turn on the wikilinks option
+  that these advisories need.
+
+### Changed
+
+- The minimum Rust version is now 1.92 (was 1.89), because muda needs it.
+- The `native-menu` feature uses muda 0.22. It fixes native menus on Windows: items stopped
+  working after an app created about 64,500 menus and items, and the app could crash on Windows
+  versions before Windows 10 1809.
+
 ### Fixed
 
 - On Windows, a frameless window ignores `native_menu(true)`, so `menubar()` stays visible.
@@ -17,9 +30,12 @@ A maintenance release. The API does not change.
 ### Changed
 
 - The `gpu` feature uses pollster 1.0.
-- `Cargo.lock` has newer versions of serde_json, pulldown-cmark, tokio and objc2. They fix
-  RUSTSEC-2026-0414, 0433, 0649, 0650 and 0659. An app has its own lockfile: run `cargo update`
-  in the app to get the same fixes.
+- `Cargo.lock` has newer versions of serde_json, pulldown-cmark, tokio and objc2. The new
+  pulldown-cmark fixes RUSTSEC-2026-0414 and 0433, and the new serde_json fixes
+  RUSTSEC-2026-0649, 0650 and 0659.
+- **An upgrade to Charis 0.1.1 does not give your app these fixes.** They apply only to builds of
+  Charis itself, because Cargo ignores the lockfile of a library. Run `cargo update` in your app
+  to get them.
 - macOS is future work with no timeline. The 1.0 release needs only Windows and Linux.
 
 ## [0.1.0] - 2026-09-28

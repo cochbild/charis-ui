@@ -591,11 +591,11 @@ impl<A: App> Shell<A> {
         }
         if self.menu.is_none() {
             let proxy = std::sync::Mutex::new(self.proxy.clone());
-            muda::MenuEvent::set_event_handler(Some(move |e: muda::MenuEvent| {
+            muda::MenuEvent::set_event_handler(Some(Arc::new(move |e: muda::MenuEvent| {
                 if let Ok(p) = proxy.lock() {
                     let _ = p.send_event(UserEvent::Menu(e.id));
                 }
-            }));
+            })));
         }
         crate::menu::set_native_menu_bar(true);
         self.menu = Some(built);

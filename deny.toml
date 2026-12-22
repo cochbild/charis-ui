@@ -1,0 +1,14 @@
+# Settings for `cargo deny check advisories`. Run it before each release.
+
+[advisories]
+# A withdrawn package in Cargo.lock is an error, not a warning.
+yanked = "deny"
+# These crates are unmaintained, but they have no known vulnerability. All are
+# indirect dependencies with no safe upgrade. Remove an entry when the check
+# says that it is not used.
+ignore = [
+    { id = "RUSTSEC-2026-0192", reason = "ttf-parser: used by cosmic-text and winit, which must replace it" },
+    { id = "RUSTSEC-2026-0370", reason = "zvariant: Linux only, used by accesskit_unix until it moves to zbus 6" },
+    { id = "RUSTSEC-2026-0371", reason = "zbus_names: Linux only, used by accesskit_unix until it moves to zbus 6" },
+    { id = "RUSTSEC-2026-0372", reason = "zvariant_derive: Linux only, used by accesskit_unix until it moves to zbus 6" },
+]

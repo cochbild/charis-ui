@@ -6,8 +6,8 @@ IDE-class apps need and most Rust toolkits lack: docking with tabs torn out into
 windows, JetBrains-style tool windows, named layouts, commands with a rebindable keymap, and
 frameless windows that keep their native behavior.
 
-This book is the guide. The API reference is the rustdoc (`cargo doc --open`), and every public
-item in it is documented.
+This book is the guide. The API reference is on [docs.rs](https://docs.rs/charis-ui), and every
+public item in it is documented.
 
 ## What you get
 

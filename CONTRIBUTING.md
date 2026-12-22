@@ -57,6 +57,16 @@ cargo clippy --all-features --target x86_64-pc-windows-msvc -- -D warnings
 cargo clippy --all-features --target aarch64-apple-darwin -- -D warnings
 ```
 
+### Dependencies
+
+`cargo deny check advisories` must pass before a release. It fails on known vulnerabilities, on
+withdrawn packages in `Cargo.lock`, and on unmaintained crates that `deny.toml` does not list:
+
+```sh
+cargo install cargo-deny
+cargo deny check advisories
+```
+
 ### Tests
 
 - **Every feature ships with a headless test.** `Headless` drives an app without a window:

@@ -17,7 +17,9 @@
 //! * **Testable.** The [`headless`] runtime drives apps without a window:
 //!   click, type and drag, then check the layout, pixels or accessibility tree.
 //!
-//! The Charis Book (`book/` in the repository) is the guide.
+//! [The Charis Book](https://github.com/cochbild/charis-ui/blob/main/book/src/introduction.md)
+//! is the guide. It also lists the
+//! [Cargo features](https://github.com/cochbild/charis-ui/blob/main/book/src/getting-started.md#cargo-features).
 //!
 //! ```no_run
 //! use charis_ui::prelude::*;

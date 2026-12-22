@@ -6,6 +6,18 @@ All notable changes to Charis are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-22
+
+A maintenance release. The API does not change.
+
+### Changed
+
+- The `gpu` feature uses pollster 1.0.
+- `Cargo.lock` has newer versions of serde_json, pulldown-cmark, tokio and objc2. They fix
+  RUSTSEC-2026-0414, 0433, 0649, 0650 and 0659. An app has its own lockfile: run `cargo update`
+  in the app to get the same fixes.
+- macOS is future work with no timeline. The 1.0 release needs only Windows and Linux.
+
 ## [0.1.0] - 2026-09-28
 
 The first public release. It started as an internal prototype called `rust-ui`. The list below groups what it contains.

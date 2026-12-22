@@ -7,7 +7,7 @@ By taking part you agree to follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Getting set up
 
-You need Rust 1.89 or newer (see `rust-version` in `Cargo.toml`). On Linux you also need the
+You need Rust 1.92 or newer (see `rust-version` in `Cargo.toml`). On Linux you also need the
 usual windowing libraries:
 
 ```sh

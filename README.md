@@ -67,7 +67,7 @@ professional look without shipping a web engine.
 
 ### Prerequisites
 
-- Rust 1.89 or newer (`rustup update`).
+- Rust 1.92 or newer (`rustup update`).
 - **Windows:** the MSVC toolchain and the Visual Studio Build Tools ("Desktop development with
   C++").
 - **Linux:** the X11 and Wayland development libraries, for example on Ubuntu:

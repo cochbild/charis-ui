@@ -6,6 +6,13 @@ All notable changes to Charis are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The minimum Rust version is now 1.92 (was 1.89), because muda needs it.
+- The `native-menu` feature uses muda 0.22. It fixes native menus on Windows: items stopped
+  working after an app created about 64,500 menus and items, and the app could crash on Windows
+  versions before Windows 10 1809.
+
 ## [0.1.1] - 2026-12-22
 
 A maintenance release. The API does not change.

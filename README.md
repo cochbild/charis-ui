@@ -154,8 +154,9 @@ cargo generate --git https://github.com/cochbild/charis-ui templates/ide-shell -
 
 Charis is a working 0.x framework heading for 1.0, and the API may still change between minor
 releases; the [changelog](CHANGELOG.md) lists every change. The automated test suite passes on
-Windows 11 and Linux. Manual testing on real hardware (screen readers, input methods, macOS) is
-in progress, with checklists in [docs/qa](docs/qa/). The [roadmap](docs/ROADMAP.md) has the plan
+Windows 11 and Linux. Manual testing on real hardware (screen readers, input methods) is
+in progress, with checklists in [docs/qa](docs/qa/). macOS has not been tested on real hardware;
+that is future work with no timeline. The [roadmap](docs/ROADMAP.md) has the plan
 to 1.0.
 
 ## Contributing
